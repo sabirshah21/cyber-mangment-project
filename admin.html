@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber-Pashto- Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Cyber-Pashto</div>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="admin.html" class="active">Admin</a>
+                    <a href="team.html">Team View</a>
+                </div>
+                <button class="theme-toggle">🌙</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>Admin Dashboard</h1>
+        
+        <!-- Team Management Section -->
+        <div class="card">
+            <h2>Team Management</h2>
+            <form id="teamForm">
+                <input type="hidden" id="teamId">
+                <div class="form-group">
+                    <label for="teamName">Team Name</label>
+                    <input type="text" id="teamName" required>
+                </div>
+                <div class="form-group">
+                    <label for="teamDescription">Team Description</label>
+                    <textarea id="teamDescription" rows="3" required></textarea>
+                </div>
+                <button type="submit" id="teamSubmitBtn">Add Team</button>
+                <button type="button" id="teamCancelBtn" class="btn-secondary hidden">Cancel</button>
+            </form>
+        </div>
+
+        <!-- Member Management Section -->
+        <div class="card">
+            <h2>Member Management</h2>
+            <form id="memberForm">
+                <input type="hidden" id="memberId">
+                <div class="form-group">
+                    <label for="memberName">Name</label>
+                    <input type="text" id="memberName" required>
+                </div>
+                <div class="form-group">
+                    <label for="memberEmail">Email</label>
+                    <input type="email" id="memberEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="memberRole">Role</label>
+                    <input type="text" id="memberRole" required>
+                </div>
+                <div class="form-group">
+                    <label for="memberTeam">Team</label>
+                    <select id="memberTeam" required>
+                        <option value="">Select a team</option>
+                    </select>
+                </div>
+                <button type="submit" id="memberSubmitBtn">Add Member</button>
+                <button type="button" id="memberCancelBtn" class="btn-secondary hidden">Cancel</button>
+            </form>
+        </div>
+
+        <!-- Teams Summary Table -->
+        <div class="card">
+            <h2>Teams Summary</h2>
+            <table id="teamsTable">
+                <thead>
+                    <tr>
+                        <th>Team Name</th>
+                        <th>Description</th>
+                        <th>Member Count</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="teamsTableBody">
+                    <!-- Teams will be populated here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Members Table -->
+        <div class="card">
+            <h2>All Members</h2>
+            <div class="search-filter">
+                <input type="text" id="memberSearch" placeholder="Search by name or role">
+                <select id="teamFilter">
+                    <option value="">All Teams</option>
+                </select>
+            </div>
+            <table id="membersTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Team</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="membersTableBody">
+                    <!-- Members will be populated here -->
+                </tbody>
+            </table>
+            <button class="export-btn" id="exportBtn">Export to CSV</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeTheme();
+            initializeAdminPage();
+        });
+    </script>
+</body>
+</html>

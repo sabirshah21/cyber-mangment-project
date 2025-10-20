@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Management Dashboard - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Cyber-Pashto</div>
+                <div class="nav-links">
+                    <a href="index.html" class="active">Home</a>
+                    <a href="admin.html">Admin</a>
+                    <a href="team.html">Team View</a>
+                </div>
+                <button class="theme-toggle">🌙</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h1>Welcome to Team Management Dashboard</h1>
+            <p>This application helps you manage teams and members efficiently.</p>
+            <div style="margin-top: 2rem;">
+                <h2>Features:</h2>
+                <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+                    <li>Create and manage teams</li>
+                    <li>Add, edit, and delete team members</li>
+                    <li>View team details and member information</li>
+                    <li>Update member status</li>
+                    <li>Export data to CSV</li>
+                    <li>Search and filter functionality</li>
+                    <li>Dark/Light mode toggle</li>
+                </ul>
+            </div>
+            <div style="margin-top: 2rem;">
+                <a href="admin.html" class="btn">Go to Admin Dashboard</a>
+                <a href="team.html" class="btn">Go to Team View</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize theme
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeTheme();
+        });
+    </script>
+</body>
+</html>

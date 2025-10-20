@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Management - Team View</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Cyber-Pashto</div>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="admin.html">Admin</a>
+                    <a href="team.html" class="active">Team View</a>
+                </div>
+                <button class="theme-toggle">🌙</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>Team View</h1>
+        
+        <!-- Team List -->
+        <div class="card">
+            <h2>All Teams</h2>
+            <div class="team-list" id="teamList">
+                <!-- Team cards will be populated here -->
+            </div>
+        </div>
+
+        <!-- Team Details (hidden by default) -->
+        <div class="card hidden" id="teamDetails">
+            <button onclick="hideTeamDetails()" class="btn-back">← Back to Teams</button>
+            <h2 id="detailTeamName">Team Name</h2>
+            <p id="detailTeamDescription">Team Description</p>
+            
+            <h3 style="margin-top: 1.5rem;">Team Members</h3>
+            <table id="teamMembersTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="teamMembersTableBody">
+                    <!-- Team members will be populated here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeTheme();
+            initializeTeamPage();
+        });
+    </script>
+</body>
+</html>
